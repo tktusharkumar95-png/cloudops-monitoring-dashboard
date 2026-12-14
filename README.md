@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # CloudOps Monitoring Dashboard
 
 A static CloudOps dashboard created for hands-on Azure DevOps CI/CD practice.
@@ -39,3 +40,7 @@ Browse to `http://YOUR_AZURE_VM_PUBLIC_IP`.
 - Pipeline artifacts
 - SSH-based deployment
 - Nginx static hosting
+=======
+# cloudops-monitoring-dashboard
+Creating a cloudops-monitoring-dashboard with ADO 
+>>>>>>> edcd7218755edbbfda9e54f75157ee400d5af1da
