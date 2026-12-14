@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CloudOps infrastructure monitoring dashboard" />
+  <title>CloudOps | Infrastructure Overview</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">C</span><span>cloud<span class="brand-light">ops</span></span></div>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav active" href="#"><span>▦</span> Overview</a>
+      <a class="nav" href="#services"><span>◈</span> Services</a>
+      <a class="nav" href="#activity"><span>◷</span> Activity log</a>
+      <div class="side-label section-gap">MANAGEMENT</div>
+      <a class="nav" href="#resources"><span>▤</span> Resources</a>
+      <a class="nav" href="#settings"><span>⚙</span> Settings</a>
+      <div class="sidebar-bottom"><div class="avatar">CO</div><div><strong>CloudOps Team</strong><small>Administrator</small></div><span class="dots">•••</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">WORKSPACE / OVERVIEW</div><h1>Infrastructure overview</h1><p class="muted">Monitor your cloud environment in real time.</p></div>
+        <div class="top-actions"><span class="live"><i></i> All systems operational</span><button class="refresh" id="refreshBtn">↻ Refresh</button></div>
+      </header>
+
+      <section class="welcome">
+        <div><div class="eyebrow pale">MONDAY, YOUR CLOUD AT A GLANCE</div><h2>Good to see you, Engineer.</h2><p>Your infrastructure is looking healthy. Here's what's happening today.</p></div>
+        <div class="welcome-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="cloud-icon">☁</div><span class="spark s1">✦</span><span class="spark s2">✧</span></div>
+      </section>
+
+      <section class="metrics" id="resources">
+        <article class="metric-card"><div class="metric-head"><span>CPU UTILIZATION</span><span class="metric-icon purple">⌁</span></div><div class="metric-value" id="cpuValue">34<span>%</span></div><div class="meter"><i style="width:34%"></i></div><div class="metric-foot"><span class="positive">↓ 4.2%</span> vs last hour</div></article>
+        <article class="metric-card"><div class="metric-head"><span>MEMORY USAGE</span><span class="metric-icon blue">▥</span></div><div class="metric-value" id="memoryValue">68<span>%</span></div><div class="meter blue-meter"><i style="width:68%"></i></div><div class="metric-foot"><span class="positive">↓ 1.8%</span> vs last hour</div></article>
+        <article class="metric-card"><div class="metric-head"><span>ACTIVE SERVERS</span><span class="metric-icon green">▣</span></div><div class="metric-value">24<span class="unit">/ 26</span></div><div class="metric-foot"><span class="positive">● 24 online</span> · 2 maintenance</div></article>
+        <article class="metric-card"><div class="metric-head"><span>NETWORK TRAFFIC</span><span class="metric-icon orange">⌁</span></div><div class="metric-value">842<span class="unit"> Mbps</span></div><div class="metric-foot"><span class="positive">↑ 8.6%</span> vs last hour</div></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel chart-panel">
+          <div class="panel-head"><div><h3>Performance analytics</h3><p class="muted">CPU utilization across your environment</p></div><select id="period"><option>Last 24 hours</option><option>Last 7 days</option></select></div>
+          <div class="chart"><div class="y-labels"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div><div class="plot"><div class="grid-lines"><i></i><i></i><i></i><i></i><i></i></div><svg viewBox="0 0 700 210" preserveAspectRatio="none" aria-label="CPU utilization trend"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8065ef" stop-opacity=".28"/><stop offset="1" stop-color="#8065ef" stop-opacity="0"/></linearGradient></defs><path class="area" d="M0 145 C35 130 45 150 75 126 S125 110 150 125 S205 75 235 95 S280 120 310 88 S360 65 385 84 S430 105 455 72 S505 55 530 78 S575 100 600 65 S655 48 700 58 L700 210 L0 210Z"/><path class="line" d="M0 145 C35 130 45 150 75 126 S125 110 150 125 S205 75 235 95 S280 120 310 88 S360 65 385 84 S430 105 455 72 S505 55 530 78 S575 100 600 65 S655 48 700 58"/></svg><div class="x-labels"><span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>Now</span></div></div></div>
+        </article>
+        <article class="panel health-panel" id="services"><div class="panel-head"><div><h3>Service health</h3><p class="muted">Current service availability</p></div><span class="more">•••</span></div><div class="health-score"><div class="donut"><div><strong>98.5%</strong><small>Uptime</small></div></div></div><div class="health-legend"><div><i class="dot green-dot"></i><span>Operational</span><strong>18</strong></div><div><i class="dot amber-dot"></i><span>Degraded</span><strong>2</strong></div><div><i class="dot red-dot"></i><span>Unavailable</span><strong>0</strong></div></div></article>
+      </section>
+
+      <section class="panel services-panel">
+        <div class="panel-head"><div><h3>Infrastructure resources</h3><p class="muted">Status of your monitored services</p></div><a href="#activity" class="text-link">View activity →</a></div>
+        <div class="table-wrap"><table><thead><tr><th>RESOURCE</th><th>REGION</th><th>STATUS</th><th>CPU</th><th>UPTIME</th></tr></thead><tbody>
+          <tr><td><span class="resource-icon">▣</span><strong>web-prod-01</strong><small>Virtual machine</small></td><td>Central India</td><td><span class="status"><i></i> Healthy</span></td><td><div class="mini-meter"><i style="width:32%"></i></div><small>32%</small></td><td>99.98%</td></tr>
+          <tr><td><span class="resource-icon blue-bg">▣</span><strong>api-prod-02</strong><small>Virtual machine</small></td><td>Central India</td><td><span class="status"><i></i> Healthy</span></td><td><div class="mini-meter"><i style="width:54%"></i></div><small>54%</small></td><td>99.95%</td></tr>
+          <tr><td><span class="resource-icon orange-bg">▤</span><strong>storage-main</strong><small>Storage account</small></td><td>West India</td><td><span class="status warning"><i></i> Degraded</span></td><td><div class="mini-meter"><i style="width:76%"></i></div><small>76%</small></td><td>98.70%</td></tr>
+          <tr><td><span class="resource-icon green-bg">◈</span><strong>aks-cluster-01</strong><small>Kubernetes cluster</small></td><td>Central India</td><td><span class="status"><i></i> Healthy</span></td><td><div class="mini-meter"><i style="width:41%"></i></div><small>41%</small></td><td>99.99%</td></tr>
+        </tbody></table></div>
+      </section>
+      <footer id="activity">CloudOps Dashboard <span>Demo environment · Built for CI/CD practice</span></footer>
+    </main>
+  </div>
+  <script src="/src/app.js"></script>
+</body>
+</html>

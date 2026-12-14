@@ -1,0 +1,10 @@
+{
+  "name": "cloudops-monitoring-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A beginner-friendly CloudOps dashboard for Azure DevOps CI/CD practice",
+  "scripts": {
+    "test": "node test.js",
+    "build": "node build.js"
+  }
+}
